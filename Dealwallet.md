@@ -78,7 +78,7 @@ npm run dev
 Visit: [http://localhost:3000/dealwallet](http://localhost:3000/dealwallet)
 
 **Step 2:**  
-You will be redirected to the product page.
+You will be redirected to the home page.
 
 **Step 3:**  
 Click the **Login** button on the top-right corner.
