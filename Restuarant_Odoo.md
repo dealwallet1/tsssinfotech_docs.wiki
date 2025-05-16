@@ -1,55 +1,77 @@
 # Restaurant
 
 ## To setup Odoo
-- refer doc : https://docs.google.com/document/d/1B2PD9XkewpMPsY9tOA1C7F6PuS5HcG2dqokLzn9SafU/edit?tab=t.0
- 
+- 📄 Reference [Odoo Setup Guide](https://docs.google.com/document/d/1B2PD9XkewpMPsY9tOA1C7F6PuS5HcG2dqokLzn9SafU/edit?tab=t.0)
+- 🔐 **Credentials**:  
+  - **Email:** `admin`  
+  - **Password:** `admin`
 
-## **🧾 To Open the Restaurant:**
+---
 
-- Go to the Menu.
-- Click on Point of Sale.
-- In the restaurant section, click Continue Selling.
+## 🏪 Opening the Restaurant
 
-## 🍽️ To Take an Order for a Specific Table:
+1. Go to **Menu**.
+2. Click **Point of Sale**.
+3. Under the **Restaurant** section, click **Continue Selling**.
 
-- Click on a table — it will redirect you to the food ordering page.
-- In the middle-left panel, click Book Table.
-- Click the Customer button (bottom-left) to add or choose a customer.
-- Select a food item — it will show available varieties.
-- Choose the variety and click Add.
-- The selected item appears on the left with its quantity and price.
-- Use your keyboard to enter custom quantity and pricing.
-- The table icon will show the quantity of items ordered.
-- Click the Order button (left side) to lock the order — it turns into a Payment button.
-- Click Payment to see the total price and payment options (e.g., Cash, Card).
-- To change payment method, click the X icon on the right.
-- To receive an invoice, check the Invoice box.
-- The Validate button becomes active — click to confirm the order.
-- You’ll be redirected to the Payment Successful page showing bill with GST and summary.
+---
 
-## 📦 To Create a Product:
+## 🍽️ Taking an Order for a Table
 
-- Click the Menu on the right side.
-- Select Create Product.
-- A popup will appear — enter all required product details.
-- Click Save — the product will be added successfully.
+1. Click a **table** to enter the ordering screen.
+2. In the **middle-left panel**, click **Book Table**.
+3. Click the **Customer** button (bottom-left) to add or select a customer.
+4. Select a **food item** — available **varieties** will appear.
+5. Choose a variety and click **Add**.
+6. The item appears on the left with quantity and price.
+7. Use the **keyboard** to enter custom quantity or price (if needed).
+8. The **table icon** shows total items ordered.
+9. Click **Order** — it will change to **Payment**.
+10. Click **Payment** to view total and choose a payment method (Cash, Card, etc.).
+11. To change method, click the ❌ icon.
+12. Tick **Invoice** to generate a bill.
+13. Click **Validate** to complete the order.
+14. You will see the **Payment Successful** screen with GST and summary.
 
-## 🗺️ To Edit the Floor Plan:
+---
 
-- Open the right-side menu.
-- Click on Edit Plan.
-- Use available tools to adjust the floor design (add tables, move layout, etc.).
-- After editing, click Save to apply the changes.
+## 📦 Creating a New Product
 
-## 🧭 To Switch Floor View:
+1. Open the **Menu** (top-right).
+2. Click **Create Product**.
+3. Fill in product details in the popup.
+4. Click **Save** to add the product.
 
-- Click the right-side menu.
-- Choose Switch Floor View.
-- This toggles to the default layout.
-- To switch back to custom layout, click the option again.
+---
 
-## ⚠️ Notes:
+## 🗺️ Editing the Floor Plan
 
-- Tables marked green are currently booked.
-- To release a booked table, click the table and select Release Table from the left panel.
-- In the food selection screen, use the Food and Drinks buttons above to filter the menu items accordingly.
+1. Go to the **right-side Menu**.
+2. Click **Edit Plan**.
+3. Use tools to:
+   - Add/move tables
+   - Adjust layout
+4. Click **Save** when done.
+
+---
+
+## 🧭 Switching Floor View
+
+1. Open the **right-side Menu**.
+2. Click **Switch Floor View**:
+   - Toggles between **Default** and **Custom** layouts.
+
+---
+
+## ⚠️ Notes & Tips
+
+- ✅ **Green tables** = currently **booked**.
+- 🔓 To release a table:
+  - Click the table
+  - Select **Release Table** from the left panel.
+- 🍱 Use **Food** and **Drinks** filters on the order screen to browse items.
+
+---
+
+## 🧾 Complete Order Flow (Visual)
+![Order Flow](https://github.com/user-attachments/assets/b8936b44-a1c8-4926-8097-b67a5cb27710)
