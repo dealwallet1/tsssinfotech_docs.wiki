@@ -5,7 +5,7 @@
 ### Backend Setup
 
 **Step 1:**  
-Clone the project: [https://github.com/dealwallet1/cs_agent-py.git](https://github.com/dealwallet1/cs_agent-py.git)
+Clone the project:
 ```bash
 git clone https://github.com/dealwallet1/cs_agent-py.git
 ```
@@ -52,7 +52,7 @@ poetry run agent_server
 **Step 1:**  
 Clone the project: 
 ```bash
-[https://github.com/dealwallet1/customer_support.git](https://github.com/dealwallet1/customer_support.git)
+https://github.com/dealwallet1/customer_support.git
 ```
 **Step 2:**  
 Checkout to `dealwallet` branch.
