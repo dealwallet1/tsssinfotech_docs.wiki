@@ -43,7 +43,7 @@
 
 **Configuration**
 
-    1. Navigate to **AI Agent > Config**
+    1. Navigate to AI Agent > Config
 
     2. Set up your AI agent with the following parameters:
 
