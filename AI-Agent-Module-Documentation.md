@@ -1,95 +1,94 @@
 
-Installation and Setup Guide
+**Installation and Setup Guide**
 
-1.Clone and Install Dependencies
+**1.Clone and Install Dependencies**
 
-git clone https://github.com/dealwallet1/odoo.git
+   git clone https://github.com/dealwallet1/odoo.git
 
-Copy the cloned odoo repo requirements.txt dependencies and paste in main odoo files requirements.txt where server is running.
+   Copy the cloned odoo repo requirements.txt dependencies and paste in main odoo files requirements.txt where server is running.
 
-py -3.10 -m venv venv
+   py -3.10 -m venv venv
 
-venv/Scripts/activate
+   venv/Scripts/activate
 
-pip install -r requirements.txt
+   pip install -r requirements.txt* 
 
-# Install the module
-python odoo-bin -c odoo.conf -d odoo -u ai_agent_module
+   python odoo-bin -c odoo.conf -d odoo -u ai_agent_module
 
-2. Access Odoo Instance
+**2. Access Odoo Instance**
 
-After successful server startup, access your Odoo instance at:
+   * After successful server startup, access your Odoo instance at:
 
-http://localhost:8069
+     http://localhost:8069
 
-3. Activate the Module
+**3. Activate the Module**
 
-Navigate to Apps
+   1. Navigate to **Apps**
 
-Search for "AI Agent Module" in the tools category
+   2. Search for "AI Agent Module" in the tools category
 
-Click Install or Update if already installed
+   3. Click **Activate** and **Update** if already installed
 
-Module Features
+**Module Features**
 
-AI Agent Dashboard
+**AI Agent Dashboard**
 
-After installation, you'll see the AI Agent app in your Odoo menu
+   * After installation, you'll see the **AI Agent** app in your Odoo menu
 
-The dashboard includes:
+   * The dashboard includes:
 
-AI Agent Conversations
+       > AI Agent Conversations
 
-AI Agent Configuration
+       > AI Agent Configuration
 
-Configuration
+**Configuration**
 
-Navigate to AI Agent > Config
+    1. Navigate to **AI Agent > Config**
 
-Set up your AI agent with the following parameters:
+    2. Set up your AI agent with the following parameters:
 
-Name: Identifier for your AI agent
+        Name: Identifier for your AI agent
 
-Model: Select the AI model to use (e.g., GPT-3.5, GPT-4)
+        Model: Select the AI model to use (e.g., GPT-3.5, GPT-4)
 
-API Key: Your OpenAI API key
+        API Key: Your model platform API key
 
-Organization ID: Your OpenAI organization ID (if applicable)
+        Organization ID: Your organization ID from supabase (if applicable)
 
-Customer ID: Identifier for customer/tenant (if applicable)
+        Customer ID: Identifier for customer/tenant (if applicable)
 
-Conversation History
+**Conversation History**
 
-The AI Agent Conversations dashboard displays:
+   * The **AI Agent Conversations** dashboard displays:
 
-All historical interactions between users and the AI agent
+       > All historical interactions between users and the AI agent
 
-Timestamps for each conversation
+       > Timestamps for each conversation
 
-Conversation context and responses
+       > Conversation context and responses
 
-Integration with Live Chat
+**Integration with Live Chat**
 
-1. Set Up Live Chat Channel
+   **1. Set Up **Live Chat** Channel**
 
-Navigate to Live Chat application
+      1. Navigate to Live Chat application
 
-Select or create a channel
+      2. Select or create a channel
 
-In channel settings:
+      3. In channel settings:
 
-Choose your AI Agent as the operator
+         > Choose your AI Agent as the operator
 
-Save the configuration
+         > Save the configuration
 
-2. Test on Website
+ **2. Test on Website**
 
-Navigate to your Website
+      1. Navigate to your Website
 
-Look for the message icon in the bottom right corner
+      2. Look for the message icon in the bottom right corner
 
-Click the icon to open the chat popup
+      3. Click the icon to open the chat popup
 
-Verify your AI Agent is listed as the operator
+      4. Verify your AI Agent is listed as the operator
 
-Begin conversation by asking questions - the AI Agent will respond in real-time
+      5. Begin conversation by asking questions - the AI Agent will respond in real-time
