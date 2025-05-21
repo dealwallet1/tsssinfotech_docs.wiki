@@ -1,6 +1,6 @@
 
 Installation and Setup Guide
-1. Clone and Install Dependencies
+1.Clone and Install Dependencies
 
 git clone https://github.com/dealwallet1/odoo.git
 
