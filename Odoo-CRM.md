@@ -1,3 +1,5 @@
+### Activate CRM Application in odoo Apps page.
+
 # What is Odoo CRM?
 **Definition:** Odoo CRM (Customer Relationship Management) is a software application that helps businesses organize, track, and manage their sales activities, customer interactions, and sales pipeline.
 **Purpose:**
