@@ -1149,3 +1149,448 @@ Cash rounding is used in countries where the smallest available coin or currency
 1. When a customer pays with **cash**, Odoo automatically rounds the **total bill amount** based on the rounding method.
 
 1. The POS interface adds a **“Rounding” line item** to reflect the rounding adjustment
+
+## 7.Electronic Shelf Labels (Pricer Integration)
+Electronic shelf labels (ESLs) allow you to remotely display and update real-time product information (like name, price, currency, and barcode) directly on store shelves using **Pricer** tags, eliminating the need for printed labels.
+
+**Prepare Your Pricer Account**
+1. **Contact Pricer** to set up an account.
+
+1. **Create your stores** in the Pricer dashboard — one per physical store.
+
+1. **Link transceivers** to each store for communication between the database and the ESLs.
+
+1. **Create variables** in Pricer to sync with Odoo:
+
+> * itemId → Product internal ID
+
+> * itemName → Product name
+
+> * price → Selling price with taxes
+
+> * presentation → Template name used (e.g., NORMAL)
+
+> * currency → e.g., USD, EUR
+
+> * barcode → Product’s barcode
+
+> These variable names must match exactly between Pricer and Odoo.
+
+5. **Create a Template** in Pricer named NORMAL for displaying product information.
+
+6. **Ensure your Pricer account** has **API access** enabled to allow syncing with Odoo.
+
+**Install the Odoo Pricer Module**
+1. Go to **Apps** in Odoo.
+
+1. Search for **POS Pricer** (pos_pricer) and click Install.
+
+**Configure Pricer Stores in Odoo**
+1. Navigate to **Point of Sale > Configuration > Pricer Stores**.
+
+1. Click **New** and fill in:
+
+> * **Store Name**: Any name you prefer.
+
+> * **Pricer Tenant Name**: Provided by Pricer (e.g., companyname-IN).
+
+> * **Pricer Login and Password**: Pricer account credentials.
+
+> * **Pricer Store ID**: As configured in your Pricer account.
+
+3. Save.
+
+> Tag update status and last update time will be tracked automatically.
+
+**Link Pricer Tags to Products**
+1. Go to **Point of Sale > Products > Products**.
+
+1. Select or create a product.
+
+1. Once saved, go to the **Sales** tab.
+
+1. Scroll to the **Pricer** section:
+
+> * Select the **Pricer Store**.
+
+> * Add **Pricer Tag ID** (from the tag’s barcode or label).
+
+5. Save.
+
+> Use a barcode scanner to quickly input Pricer Tag IDs (Format: 1 letter + 16 digits).
+
+**Test and Send Tag Data**
+> Data is automatically sent to Pricer every 12 hours if changes are made.
+
+To manually sync:
+
+1. Activate **Developer Mode.**
+
+1. Go to **Point of Sale > Configuration > Pricer Store**.
+
+1. Select the store(s).
+
+1. Choose:
+
+> * **Update Tags**: Sync only changed tags.
+
+> * **Update All Tags**: Force update of all tags.
+
+> Successful updates will display: “Update successfully sent to Pricer.”
+
+> If failed, Odoo still marks the product as updated—use Update All Tags to retry.
+
+**Configure Discount Labels**
+To display **PROMO tags** (with original + discounted price):
+
+1. Go to **Point of Sale > Products > Product Variants**.
+
+1. Select the desired **variant**.
+
+1. Under **General Information**, set a **Pricer Sales Pricelist**.
+
+> * This applies a discount for display only.
+
+> * You’ll see the **On Sale Price** appear automatically.
+
+4. Save.
+
+# Payment Methods
+
+## QR Code Payments
+QR code payments allow customers to scan a code from the POS screen using their mobile banking apps to initiate an instant or scheduled bank transfer. Odoo POS supports a wide range of country-specific QR formats for accurate compliance.
+
+**Enable QR Code Feature**
+1. Go to **Accounting > Configuration > Settings**.
+
+1. Scroll to **Fiscal Localization** and:
+
+> * Activate or upgrade your **country’s localization package** (e.g., Brazil, Switzerland, Singapore, etc.).
+
+3. Scroll to **Customer Payments** and **enable the QR codes** option.
+
+4. Click **Save**.
+
+> Each country uses a specific QR standard. See supported QR types below.
+
+**Country-Specific QR Modules**
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+QR Type | Country | Technical Module | Notes
+-- | -- | -- | --
+Pix | Brazil | l10n_br | Brazilian banking standard QR
+FPS | Hong Kong | l10n_hk | Hong Kong FPS QR
+QRIS | Indonesia | l10n_id | Indonesia's universal QR
+PayNow | Singapore | l10n_sg | Singapore PayNow QR
+QR-bill | Switzerland | l10n_ch | Swiss QR invoice format
+PromptPay | Thailand | l10n_th | Thailand's PromptPay QR
+VietQR | Vietnam | l10n_vn | QR code for local banking in Vietnam
+EPC/SEPA QR | Eurozone (SEPA) | account_qr_code_sepa | European standard SEPA QR payment
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+> Install the appropriate module via Apps > Update Apps List > Install [Module Name] if not already installed.
+
+**Create a QR Code Payment Method in POS**
+1. Navigate to **Point of Sale > Configuration > Payment Methods**.
+
+1. Click **New**.
+
+1. Enter a name like "QR Bank Payment".
+
+1. Under **Journal**, select a **Bank-type journal**.
+
+ > * Ensure this journal has a **valid bank account** configured.
+
+5. Under **Integration**:
+
+* Choose **Bank App (QR Code)**.
+
+* Select the appropriate **QR Code Format**:
+
+ > * SEPA Credit Transfer QR for SEPA countries.
+
+ > * EMV Merchant-Presented QR-code for others (e.g., PromptPay, QRIS, etc.).
+
+6. Click **Save**.
+
+> At least one valid bank account must be linked for QR payments to work.
+
+**Assign Payment Method to POS**
+1. Go to **Point of Sale > Configuration > Point of Sale**.
+
+1. Open your POS configuration.
+
+1. Scroll to the **Payments** section.
+
+1. In **Payment Methods**, add the QR Code method you created earlier.
+
+1. Click **Save**.
+
+**Register Payments Using QR Code (POS Frontend)**
+1. Open a POS session.
+
+1. Create an order and proceed to **Payment**.
+
+1. Select the **QR Code Payment** method.
+
+1. A QR code will automatically generate on screen.
+
+> Customers scan this QR with their **mobile banking app** to process the payment.
+
+5. Wait for the customer to complete the transfer.
+
+6. Click **Confirm Payment** to finalize the sale.
+
+> **Important**: Odoo **does not validate** that the bank transfer has occurred. The cashier must manually confirm the payment has been received before completing the order.
+
+## Payment Terminals
+**Razorpay Payment Terminal Integration**
+Razorpay terminals allow seamless card and UPI payments at the point of sale. The integration helps streamline checkout and payment processing in physical stores using Odoo POS.
+
+**Get Razorpay Credentials**
+Before configuring Odoo, you need the following from your Razorpay Dashboard:
+
+* **Razorpay API Key**
+
+* **Razorpay Username**
+
+* **Device Serial Number**
+
+> * Printed under the terminal or found in Razorpay’s dashboard.
+
+> You must have a **Razorpay Merchant Account** to access these credentials.
+
+**Install the Razorpay POS Module**
+1. Go to **Apps** in Odoo.
+
+1. Search for POS Razorpay.
+
+1. Click **Install** to activate the **POS Razorpay** module.
+
+> This enables Razorpay support in the payment terminal dropdown list.
+
+**Create Razorpay Payment Method**
+1. Navigate to **Point of Sale > Configuration > Payment Methods**.
+
+1. Click **New** to create a payment method.
+
+1. Fill in the details:
+
+* **Name**: e.g., Razorpay Terminal
+
+* **Journal Type**: Bank
+
+* **Use a Payment Terminal**: Select Razorpay
+
+* **Razorpay Username**: Paste your Razorpay username
+
+* **Razorpay Device Serial No**: Enter the serial number of the terminal
+
+* **Razorpay API Key**: Paste your Razorpay API key
+
+* R**azorpay Allowed Payment Modes**:
+
+> * Choose from: card, upi, netbanking, etc. (as per your setup)
+
+* (Optional) Enable Razorpay Test Mode for sandbox testing
+
+4. Click **Save**.
+
+**Link Razorpay to POS**
+1. Go to **Point of Sale > Configuration > Point of Sale**.
+
+1. Select your POS interface or create one.
+
+1. Scroll to the **Payments** section.
+
+1. Add the newly created **Razorpay Payment Method.**
+
+1. Click **Save**.
+
+> Ensure the terminal has at least 10% battery before attempting any payment.
+
+**Using Razorpay at Checkout**
+1. Start a POS session and create a sale.
+
+1. At the **Payment** screen, select **Razorpay Terminal**.
+
+1. The terminal will display the payable amount and await customer action.
+
+1. The customer can pay via:
+
+> * Card (tap/swipe/insert)
+
+> * UPI
+
+> * QR code (if supported by Razorpay device)
+
+5. Once payment is successful, the POS will automatically confirm it.
+
+6. Click **Validate** to complete the order.
+
+## Marketing Features
+
+Use your POS system to engage with customers directly by sending them promotional offers via **email or WhatsApp**.
+
+**Storing Contact Details**
+
+* Email addresses are stored automatically when sending receipts by email.
+
+* Phone numbers are stored when sending receipts via WhatsApp or SMS.
+
+> * Go to **POS > Configuration > Settings > Bills & Receipts**.
+
+> * Enable **WhatsApp Enabled **and/or **SMS Enabled**.
+
+> From a POS Order, go to Extra Info > Contact Info tab and click the email or WhatsApp icon to send a message.
+
+**Email Marketing**
+
+1. Go to **Point of Sale > Orders > Orders**.
+
+1. Select orders.
+
+1. Click **Actions > Send Email**.
+
+1. Fill in the email form and click **Send**.
+
+> Use the vertical ellipsis button to Insert Template or Save as Template for reuse.
+
+* Fill in the **Mass Mailing Name **to track in the Email Marketing app.
+
+* If an email is not linked to a customer, a new customer is created automatically.
+
+**WhatsApp Marketing**
+
+Configuration
+
+1. Go to the **WhatsApp** app.
+
+1. Create a new template.
+
+1. Set:
+
+> * **Applies to**: Point of Sale Orders
+
+> * **Category**: Marketing
+
+> * **Phone Field**: Mobile or Customer > Phone
+
+4. Click **Submit for Approval**.
+
+5. Once approved, click **Allow Multi** to generate a server action.
+
+> If you change the template after approval, it must be approved again.
+
+Sending WhatsApp Messages
+
+1. Go to **Point of Sale > Orders > Orders**.
+
+1. Select orders.
+
+1. Click **Actions > WhatsApp Message**.
+
+1. Choose the approved marketing template.
+
+1. Click **Send Message**.
+
+> Note: If no valid template is selected, an error appears with an option to configure templates.
+
+## UrbanPiper Integration for Online Food Delivery
+
+**Fulfill Prerequisites**
+
+* Get a valid UrbanPiper subscription.
+
+* Ensure Odoo Enterprise (v18+) is active.
+
+* Have reseller accounts for delivery platforms.
+
+**Obtain UrbanPiper API Credentials**
+
+* Go to POS Settings → Food Delivery Connector.
+
+* Click **Fill this form** and follow instructions.
+
+* Go to UrbanPiper Atlas → Settings → API Access.
+
+* Copy **Username** and **API Key**.
+
+**Enable UrbanPiper in POS**
+
+* In POS Settings → Food Delivery Connector:
+
+1. * Enable **Urban Piper**.
+
+1. * Enter **Username** and **API Key**.
+
+1. * Select platforms like Zomato, Swiggy, Uber Eats.
+
+1. * Click + **Create Store** to register a location.
+
+**Make Products Available for Delivery**
+
+* Go to **POS > Products > Products**.
+
+* For each product:
+
+> * Open product form → POS tab.
+
+> * Fill **Available on Food Delivery** field.
+
+> * Optionally: set **Meal Type**, enable **Is Recommended, Is Alcoholic**.
+
+* For bulk update:
+
+> * Switch to list view.
+
+> * Use **Available on Food Delivery** column.
+
+**Synchronize with UrbanPiper**
+
+* Go to POS Settings → Food Delivery Connector.
+
+* Click **Sync Menu**.
+
+* Wait for sync confirmation (~2-3 minutes).
+
+**Go Live with UrbanPiper Store**
+
+* Go to UrbanPiper Atlas → Locations tab.
+
+* Select location → Click **Request to go Live.**
+
+* In popup:
+
+> * Choose platforms.
+
+> * Enter **Platform ID** and **Platform URL**.
+
+> * Click **Request to Go Live**.
+
+**Manage Incoming Orders**
+
+* Orders arrive via notification popup or order icon.
+
+* Order stages:
+
+> * **New** → click **Accept** → status becomes **Acknowledged**.
+
+> * **Ongoing** → click **Mark as Ready** → status becomes **Paid**.
+
+* To reject:
+
+> * Click **Reject**, choose a reason.
+
+> * Swiggy/Deliveroo/JustEat/HungerStation do not allow direct rejection.
+
+## Reporting
+
+1. Go to **Point of Sale > Reporting > Orders**, or from the POS dashboard, click the vertical ellipsis (⋮), choose **Reporting**, then **Orders**.
+
+1. View statistics in **Graph** or **Pivot** format.
+
+1. Apply **filters** and **grouping options** to tailor your reports.
